@@ -340,7 +340,7 @@ back_family, back_par = X.E3_BACK_FAMILIES[back_pick]
 st.plotly_chart(build_back_chart([r_ for r_ in R.back_rows() if r_["family"] == back_family and r_["par"] == back_par]), width="stretch", key="e3_back")
 back_n = st.select_slider("Beobachtete Stücke n", options=list(X.E3_NS), value=100, key="e3_back_n", format_func=V.de_int)
 _verdict(V.verdict_e3_back(R.back_row(back_family, back_par, back_n)))
-st.markdown(f"**Schwere Tails:** Pareto-Losgrößen mit Tail-Index $\\alpha$. Für $\\alpha > 2$ gibt es das Mittel der Stücksicht $(\\alpha-1)/(\\alpha-2)$, für $\\alpha \\le 2$ nicht.")
+st.markdown(f"**Heavy Tails:** Pareto-Losgrößen mit Tail-Index $\\alpha$. Für $\\alpha > 2$ gibt es das Mittel der Stücksicht $(\\alpha-1)/(\\alpha-2)$, für $\\alpha \\le 2$ nicht.")
 st.plotly_chart(build_tail_chart(R.tail_rows()), width="stretch", key="e3_tail")
 tail_pick = st.select_slider("Tail-Index α", options=list(X.E3_ALPHAS), value=2.0, key="e3_tail_pick", format_func=_de_label)
 _verdict(V.verdict_e3_tail(R.tail_row(tail_pick)))
@@ -448,7 +448,7 @@ with st.expander("📐 Mathematische Formulierung"):
 |---|---|
 | $a_i$, $b_i$, $x_i$ | Zähler, Nenner und Rate des Postens $i$ |
 | $w_i$ | Gewicht, Summe 1 |
-| $r$, $M_r$ | Mittelungsexponent und Potenzmittel |
+| $r$, $M_r$ | Exponent und Potenzmittel |
 | $f_t$, $V_T$ | Faktor der Periode $t$ und Wert nach $T$ Perioden |
 | $m$, $\sigma$ | Erwartungswert je Periode und Streuung der Logarithmen der Faktoren |
 | $X$, $Y$ | Größe eines Loses und Größe des Loses eines gezogenen Stücks |
