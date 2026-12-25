@@ -57,8 +57,8 @@ def test_every_table_row_has_a_consistent_number_of_cells():
             i += 1
 
 
-def test_the_readme_names_what_was_not_read_and_what_is_chosen():
-    assert "gewählt, keine Messung an echten Daten" in README and "nicht eingesehen" in README and "Keine Literatur gelesen" in README
+def test_the_readme_names_its_sources_and_what_is_chosen():
+    assert "gewählt, keine Messung an echten Daten" in README and "arXiv:1405.0585v2" in README and "Technical Report 558" in README
     assert "kein einzelner großer Befund" in README.replace("**keinen einzelnen großen Befund**", "kein einzelner großer Befund") or "keinen einzelnen großen Befund" in README
     assert "Exponent des Mittels **r**" in README and "nicht p" in README
 

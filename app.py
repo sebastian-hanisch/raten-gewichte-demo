@@ -113,7 +113,7 @@ Weiter unten: fünf Experimente (**🔬 E1 bis E5**), **🚧 Wo die Annahmen end
 with st.expander("💬 In einfachen Worten"):
     st.markdown(
         """
-Fährt ein Wagen zwei gleich lange Teilstrecken, die erste langsam und die zweite schnell, liegt seine Durchschnittsgeschwindigkeit nicht in der Mitte der beiden Tempi: Die langsame Teilstrecke dauert länger und zählt deshalb mehr. Fuhr er mit beiden Tempi gleich lange, stimmt die Mitte dagegen. Dieselben Zahlen, zwei richtige Antworten, je nach Frage. Das passende Mittel gehört zum Nenner, also zu dem, wodurch geteilt wird.
+Fährt ein Wagen zwei Teilstrecken von gleicher Länge, die erste langsam und die zweite schnell, liegt seine Durchschnittsgeschwindigkeit nicht in der Mitte der beiden Tempi: Die langsame Teilstrecke dauert länger und zählt deshalb mehr. Fuhr er dagegen mit beiden Tempi gleich viel Zeit, stimmt die Mitte. Dieselben Zahlen, zwei richtige Antworten, je nach Frage. Das passende Mittel gehört zum Nenner, also zu dem, wodurch geteilt wird.
 
 Die Demo rechnet das für Geschwindigkeit, Verbrauch, Wachstumsfaktoren, Losgrößen und Quoten durch und misst, was das falsche Mittel kostet. Alle Aufgaben sind gewählt, keine Messung an echten Daten.
 
@@ -418,7 +418,7 @@ st.markdown(
 | **Unabhängige Faktoren mit gleicher Verteilung** | Echte Wachstumsraten sind abhängig und ändern ihre Verteilung; der Befund „das Stichprobenmittel trifft den Erwartungswert nicht“ gilt für unabhängige Pfade mit zwei Familien (Zweipunkt, lognormal). | – |
 | **Stücke werden gleichverteilt gezogen** | Wird nicht jedes Stück gleich wahrscheinlich gezogen (etwa Fahrgäste, die selten fahren, antworten seltener), gilt der Faktor $1 + \\mathrm{CV}^2$ nicht. | Wartezeit pro Fahrgast: [bunching-demo](https://github.com/sebastian-hanisch/bunching-demo) |
 | **Keine leeren Lose** | Leere Lose sind in der Stücksicht unsichtbar: Das harmonische Mittel liefert das Mittel der **nichtleeren** Lose, nicht des Mittels über alle Lose. | – |
-| **Endliche zweite Momente** | Bei Pareto-Losgrößen mit $\\alpha \\le 2$ gibt es keinen Faktor und kein Mittel der Stücksicht; das arithmetische Mittel der Beobachtungen wächst mit der Zahl der Beobachtungen, mehr Daten helfen nicht. | – |
+| **Endliche zweite Momente** | Bei Pareto-Losgrößen mit $\\alpha \\le 2$ gibt es keinen Faktor und kein Mittel der Stücksicht; das arithmetische Mittel der Beobachtungen wächst mit der Zahl der Beobachtungen, mehr Daten helfen ihm nicht. Das harmonische Mittel schätzt für $1 < \\alpha \\le 2$ weiterhin das Mittel pro Los. | – |
 | **Zufällige Tabellen mit gleichverteilten Zellen** | Der Anteil der Umkehr (E4) gilt für diesen Erzeuger. Eine Umkehr braucht ungleiche Gewichte (bei gleichen Gewichten gibt es keine); ob echte Tabellen sie haben, zeigt die Demo nicht. | Kausale Deutung: [konfundierung-demo](https://github.com/sebastian-hanisch/konfundierung-demo) |
 | **Kopplung von Nachfrage und Quote im Modell** | E5 setzt die Kopplung κ_B und die Streuung der Nachfrage als Modellannahme. Ob sie in Ihren Daten besteht, zeigt die Demo nicht; sie zeigt nur, dass Gesamtquote und Mittel der Quoten dann verschieden ordnen. | – |
 | **Simulierte Daten, vier Seeds je Zelle** | Die angegebene Streuung ist die zwischen vier festen Zufalls-Seeds, kein Konfidenzintervall. | – |
@@ -430,8 +430,8 @@ st.markdown(
 
 - Die Zahlen sind **Messungen an erzeugten Daten**; die Aufgaben (Fahrten, Lose, Standorte) sind gewählt. Dass sie einem echten Betrieb ähneln, ist nicht gezeigt.
 - Das **Stichprobenmittel der Pfade** schwankt bei langen Horizonten stark (T = 100 und 200: die Streuung zwischen den vier Seeds ist so groß wie der Mittelwert); belastbar ist deshalb die Trefferquote über 300 Stichproben je Seed, nicht der Wert einzelner Stichproben.
-- Der **Vergleichswert 1/60** für zufällige 2×2×2-Tabellen steht in der Literatur; die Quelle wurde für diese Demo **nicht eingesehen**. Die Messung hier trifft die Zahl, ohne sie herzuleiten.
-- Literatur zu Potenzmitteln, Längenverzerrung und Wachstumsverlust (Zeitmittel gegen Erwartungswert) wurde **nicht gelesen**; alle Aussagen sind eigene Messungen und Umformungen, geprüft gegen Handrechnung, Aufzählung und `scipy`.
+- Der **Vergleichswert** für zufällige 2×2×2-Tabellen, 0,0166 ± 0,0001 (99-%-Intervall), stammt aus einer Simulation von Pavlides und Perlman (2009); die Demo misst 1,675 % und leitet den Wert nicht her.
+- Die Aussagen zu den Mitteln und zur Größenverzerrung sind eigene Messungen und Umformungen, geprüft gegen Handrechnung, Aufzählung und `scipy`.
 - Mausklicks auf die Diagramme (Auswahl) sind nicht Teil der Demo.
     """
 )
@@ -531,8 +531,12 @@ ist die Umkehr ausgeschlossen. Der Abstand der Gewichte ist
 
 $$\mathrm{TV} = \tfrac12 \sum_s \big|w_{As} - w_{Bs}\big|.$$
 
-**Literatur.** Potenzmittel, Längenverzerrung, Wachstumsverlust und das Simpson-Paradox sind Lehrbuchstoff; die Quellen wurden für diese Demo **nicht eingesehen**. Ein in der Literatur genannter Vergleichswert für zufällige 2×2×2-Tabellen (1/60) wird nur als Marke in einem Test benutzt.
-Alle Aussagen der Demo sind eigene Messungen an erzeugten Daten und Umformungen, die in `tests/` gegen Handrechnung, Aufzählung, exakte Brüche und `scipy` geprüft sind.
+**Literatur.**
+
+- Peters, O., Gell-Mann, M.: Evaluating gambles using dynamics. arXiv:1405.0585v2. Am Münzwurf mit den Faktoren 1,5 und 0,6 wächst der Erwartungswert, während ein typischer Verlauf fällt.
+- Pavlides, M. G., Perlman, M. D. (2009): How likely is Simpson's paradox? Technical Report 558, University of Washington. Abschnitt 2: Anteil der Umkehr bei gleichverteilten 2×2×2-Tabellen 0,0166 ± 0,0001 (99-%-Intervall, Simulation).
+
+Die Zahlen der Demo sind eigene Messungen an erzeugten Daten; die Umformungen sind in `tests/` gegen Handrechnung, Aufzählung, exakte Brüche und `scipy` geprüft.
         """
     )
 

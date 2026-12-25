@@ -193,11 +193,10 @@ def test_e4_reversal_share_falls_with_the_layers():
     assert [d(100 * rows[l]["share"]["mean"], 3) for l in (2, 3, 4)] == ["1,675", "0,570", "0,175"] and d(100 * rows[6]["share"]["mean"], 3) == "0,017"
     assert rows[10]["hits"] == 6 and rows[10]["tables_per_seed"] * 4 == 4_000_000 and rows[2]["hits"] == 67_011
     assert d(100 * rows[2]["standard_error"], 3) == "0,006"
-    has("Er gilt für gleichverteilte 2 × 2 × 2-Tabellen und stammt aus einer Sekundärquelle", "unabhängige Nachrechnung mit mehr Stichproben liegt höher, gehört aber nicht zur Messreihe der Demo")
+    has("für gleichverteilte 2 × 2 × 2-Tabellen 0,0166 ± 0,0001 an", "unabhängige Nachrechnung mit mehr Stichproben liegt höher, gehört aber nicht zur Messreihe der Demo")
     assert "etwa 8 %" not in README and "etwa +150 %" not in README
-    assert abs(rows[2]["share"]["mean"] - 1 / 60) < 2 * rows[2]["standard_error"]               # Vergleichswert 1/60 (Sekundärquelle, nicht hergeleitet)
-    assert d(100 / 60, 3) == "1,667"
-    has("**1,675 / 0,570 / 0,175 / 0,017 %**", "bei l = 10 in 6 von 4.000.000", "Standardfehler 0,006 Prozentpunkte bei l = 2", "1/60 = 1,667 %", "1,675 % (1/60 = 1,667 %), dann 0,570 / 0,175 / 0,017 %")
+    assert abs(rows[2]["share"]["mean"] - 0.0166) < 0.0001 + 2 * rows[2]["standard_error"]     # Pavlides und Perlman (TR 558, Abschnitt 2): 0,0166 ± 0,0001 (99 %)
+    has("**1,675 / 0,570 / 0,175 / 0,017 %**", "bei l = 10 in 6 von 4.000.000", "Standardfehler 0,006 Prozentpunkte bei l = 2", "1,675 % (Pavlides und Perlman: 0,0166 ± 0,0001), dann 0,570 / 0,175 / 0,017 %")
 
 
 def test_e4_weight_spread_and_the_forced_zero():

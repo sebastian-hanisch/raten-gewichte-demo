@@ -1,5 +1,5 @@
 """Orakel Gewichtsmix: Aufzählung aller ganzzahligen 2×2×l-Tabellen kleiner Summe mit exakter Bruchrechnung (`fractions`) gegen `reversal_mask`;
-dazu die Umkehr in zufälligen Tabellen (Vergleichswert 1/60 für 2×2×2 aus einer Sekundärquelle, nicht selbst hergeleitet und hier nur als Marke benutzt)."""
+dazu die Umkehr in zufälligen Tabellen (Vergleichswert für 2×2×2: 0,0166 ± 0,0001, Simulation von Pavlides und Perlman, Technical Report 558, University of Washington, 2009)."""
 
 import itertools
 import math
@@ -69,12 +69,12 @@ def test_a_reversal_needs_a_minimum_table_size():
     assert X.has_reversal(np.array(smallest, dtype=float).reshape(2, 2, 2))
 
 
-def test_random_2x2x2_tables_flip_in_about_one_sixtieth():
-    """Zufällige Tabellen mit gleichverteilten Zellwahrscheinlichkeiten (Dirichlet(1, …, 1)): Anteil der Umkehr, Marge 5 Standardfehler. Vergleichswert 1/60, nicht selbst hergeleitet."""
+def test_random_2x2x2_tables_flip_like_pavlides_and_perlman():
+    """Zufällige Tabellen mit gleichverteilten Zellwahrscheinlichkeiten (Dirichlet(1, …, 1)): Anteil der Umkehr, Marge 5 Standardfehler. Vergleichswert 0,0166 aus TR 558."""
     runs = 400_000
     share = float(X.reversal_mask(X.random_tables(S.Draws(81), runs, 2)).mean())
     se = math.sqrt(share * (1 - share) / runs)
-    assert abs(share - 1 / 60) < 5 * se + 1e-4
+    assert abs(share - 0.0166) < 5 * se + 1e-4
     assert 0.0155 < share < 0.0180
 
 
